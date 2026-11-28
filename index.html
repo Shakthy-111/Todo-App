@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A calm, focused space to organize your tasks and make progress.">
+    <meta name="theme-color" content="#17233b">
+    <title>TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body class="auth-page">
+    <script>
+        if (window.location.protocol === "file:") {
+            window.location.replace("http://127.0.0.1:8000/");
+        }
+    </script>
+    <div class="auth-shell">
+        <header class="auth-header">
+            <a class="auth-brand" href="index.html" aria-label="TaskFlow home">
+                <span class="auth-brand-mark" aria-hidden="true">✓</span>
+                <span>TaskFlow</span>
+            </a>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </header>
+
+        <main class="auth-main">
+            <div class="auth-intro">
+                <p class="auth-kicker">A CLEARER WAY TO GET THINGS DONE</p>
+                <h1 id="authHeading">Welcome back</h1>
+                <p id="authDescription">Sign in to pick up where you left off.</p>
+            </div>
+
+            <section class="auth-panel" aria-labelledby="authHeading">
+                <div class="auth-tabs" role="tablist" aria-label="Account access">
+                    <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-mode="login">Sign in</button>
+                    <button type="button" class="auth-tab" role="tab" aria-selected="false" data-mode="signup">Create account</button>
+                </div>
+
+                <form id="authForm" novalidate>
+                    <div class="auth-field">
+                        <label for="emailInput">Email address</label>
+                        <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="passwordInput">Password</label>
+                        <input type="password" id="passwordInput" name="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+                    </div>
+                    <div class="auth-field" id="confirmField" hidden>
+                        <label for="confirmPasswordInput">Confirm password</label>
+                        <input type="password" id="confirmPasswordInput" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="Enter your password again">
+                    </div>
+                    <button type="submit" id="authSubmit" class="auth-submit">Sign in</button>
+                </form>
+
+                <p id="authMessage" class="auth-message" role="status" aria-live="polite" hidden></p>
+                <p class="auth-note">Your account and tasks are saved on the TaskFlow server.</p>
+            </section>
+        </main>
+    </div>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

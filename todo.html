@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (window.location.protocol === "file:") {
+            window.location.replace("http://127.0.0.1:8000/todo.html");
+        }
+    </script>
+    <title>TaskFlow</title>
+    <meta name="description" content="A calm, focused space to organize your tasks and make progress.">
+    <meta name="theme-color" content="#17233b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                <span>TaskFlow</span>
+            </div>
+
+            <nav class="menu" aria-label="Task filters">
+                <button type="button" class="menu-item active" data-filter="all"><span aria-hidden="true">▣</span><span>My Tasks</span></button>
+                <button type="button" class="menu-item" data-filter="important"><span aria-hidden="true">★</span><span>Important</span></button>
+                <button type="button" class="menu-item" data-filter="completed"><span aria-hidden="true">✓</span><span>Completed</span></button>
+                <button type="button" class="menu-item" data-filter="active"><span aria-hidden="true">○</span><span>Pending</span></button>
+                <button type="button" class="menu-item" data-filter="trash"><span aria-hidden="true">♲</span><span>Trash</span><span class="trash-count" id="trashCount">0</span></button>
+            </nav>
+
+            <div class="sidebar-footer">Stay organized.<br>One task at a time.</div>
+        </aside>
+
+        <main class="main">
+            <div class="top">
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>My Tasks</h1>
+                </div>
+
+                <div class="top-actions">
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+                    <details class="account-menu">
+                        <summary class="account-menu-trigger">
+                            <span class="account-avatar" id="accountAvatar" aria-hidden="true">A</span>
+                            <span class="account-email" id="accountEmail">Account</span>
+                            <span class="account-chevron" aria-hidden="true">⌄</span>
+                        </summary>
+                        <div class="account-menu-panel">
+                            <p class="account-menu-label">ACCOUNT</p>
+                            <button type="button" id="switchAccountButton" class="account-action">Switch account</button>
+                            <button type="button" id="logoutButton" class="account-action">Log out</button>
+                            <button type="button" id="deleteAccountButton" class="account-action delete-account-action">Delete account</button>
+                        </div>
+                    </details>
+                    <div class="today" id="today">Today</div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><span>Total Tasks</span><strong id="totalTasks">0</strong></div>
+                <div class="stat-card"><span>Pending</span><strong id="pendingTasks">0</strong></div>
+                <div class="stat-card"><span>Completed</span><strong id="completedTasks">0</strong></div>
+            </div>
+
+            <div class="create-box">
+                <h2>Create a task</h2>
+                <p>What do you need to get done?</p>
+                <div class="input-row">
+                    <input type="text" id="taskInput" aria-label="Task name" placeholder="e.g. Complete Java assignment" maxlength="2000">
+                    <select id="priorityInput" aria-label="Task priority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                    <input type="date" id="dueDateInput" aria-label="Task due date">
+                    <button type="button" id="addButton">+ Add Task</button>
+                </div>
+                <p id="message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="task-area">
+                <div class="task-header">
+                    <div>
+                        <h2>Your Tasks</h2>
+                        <p class="subtitle">Keep track of everything you need to do.</p>
+                    </div>
+                    <input type="text" id="searchInput" aria-label="Search tasks" placeholder="Search tasks...">
+                </div>
+
+                <div class="filters">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                    <button type="button" class="filter-btn" data-filter="important">Important</button>
+                    <button type="button" class="filter-btn" data-filter="trash">Trash</button>
+                </div>
+
+                <ul id="taskList" aria-label="Your task list"></ul>
+                <p id="emptyState" class="empty-state" aria-live="polite" hidden></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="todo.js"></script>
+</body>
+</html>
